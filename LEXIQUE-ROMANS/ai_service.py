@@ -6,6 +6,7 @@ from google.genai import types
 import threading
 import re
 from utils import ar
+from config import GEMINI_MODEL, GEMINI_TEMPERATURE, GEMINI_SYSTEM_INSTRUCTION
 
 
 def load_api_key_and_create_client(master):
@@ -192,25 +193,24 @@ class AIServiceMixin:
 
     def fetch_ai_explanation(self, word, context, explanation_box, roman):
         prompt = (
-            f"Tu es un professeur de français expert du programme du bac marocain. "
-            f"Explique le sens du mot ou de l'expression '{word}' basé sur ce contexte extrait du roman '{roman}' : '{context}'. "
-            f"Utilise une approche pédagogique bilingue : explique principalement en français, mais intègre des mots ou des termes en arabe lorsque cela aide à mieux comprendre les nuances littéraires ou le sens profond. "
-            f"Pour terminer, ajoute une brève synthèse ou une traduction claire en arabe pour confirmer ma compréhension. "
-            f"Sois concis, clair et structuré (maximum 4 phrases au total)."
+            f"Analyse le mot ou l'expression « {word} » dans l'extrait suivant tiré de l'œuvre « {roman} » : "
+            f"« {context} ».\n"
+            f"Réponds de manière claire, concise et structurée en 4 lignes maximum, sans mise en forme complexe :\n"
+            f"1. Sens en contexte : explique le sens précis du terme dans cette phrase (et signale brièvement si l'extrait est coupé).\n"
+            f"2. Portée littéraire / 1re Bac : indique brièvement sa nuance, sa valeur ou son utilité pour l'examen régional.\n"
+            f"3. Traduction et synthèse en arabe : donne une traduction exacte et une brève synthèse claire en arabe."
         )
+        
 
         try:
             response = self.client.models.generate_content(
-            model='gemini-2.5-flash',
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=(
-                    "Tu es un professeur de littérature française spécialisé dans le programme du bac marocain. "
-                    "Tes explications doivent être claires, pédagogiques et concises."
+                model=GEMINI_MODEL,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=GEMINI_SYSTEM_INSTRUCTION,
+                    temperature=GEMINI_TEMPERATURE,
                 ),
-                temperature=0.3
             )
-        )
 
             raw_response = response.text.strip()
             ai_response_text = ar(raw_response)

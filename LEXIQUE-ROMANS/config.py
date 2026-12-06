@@ -12,12 +12,14 @@ ERROR_COLOR = "#F38BA8"    # لون رسائل الخطأ (كان مكتوباً
 
 APPEARANCE_MODE = "dark"
 
-# إعدادات Gemini (نفس القيم الحرفية المستعملة في fetch_ai_explanation الأصلي)
 GEMINI_MODEL = "gemini-2.5-flash"
-GEMINI_TEMPERATURE = 0.3
+GEMINI_TEMPERATURE = 0.25
 GEMINI_SYSTEM_INSTRUCTION = (
-    "Tu es un professeur de littérature française spécialisé dans le programme du bac marocain. "
-    "Tes explications doivent être claires, pédagogiques et concises."
+    "Tu es un professeur agrégé de français au Maroc, "
+    "spécialisé dans le programme de la 1re année du Baccalauréat (région de Casablanca-Settat) "
+    "et la préparation à l'examen régional. Tu maîtrises parfaitement « La Boîte à Merveilles », "
+    "« Antigone » et « Le Dernier Jour d'un Condamné ». Tes réponses sont précises, "
+    "pédagogiques, claires et adaptées à un élève marocain qui consolide son niveau en français."
 )
 
 # مجلد ملفات الروايات والشروحات داخل مجلد المشروع
