@@ -7,6 +7,7 @@ import threading
 import re
 from utils import ar
 from config import GEMINI_MODEL, GEMINI_TEMPERATURE, GEMINI_SYSTEM_INSTRUCTION
+import unicodedata
 
 
 def load_api_key_and_create_client(master):
@@ -45,8 +46,19 @@ class AIServiceMixin:
             return legacy
         return primary
 
+    def _normalize_search_text(self, text: str) -> str:
+        text = text.lower().replace("’", "'")
+        # remove accents and diacritics
+        text = unicodedata.normalize("NFD", text)
+        text = "".join(ch for ch in text if unicodedata.category(ch) != "Mn")
+        # remove apostrophes while keeping the surrounding letters intact
+        text = text.replace("'", "")
+        # remove punctuation and special characters, keeping only alphanumeric and whitespace
+        text = re.sub(r"[^\w\s]", " ", text)
+        return re.sub(r"\s+", " ", text).strip()
+
     def search_word_context(self, word_entry, result_listbox, file_name):
-        target_phrase = word_entry.get().strip().lower()
+        target_phrase = self._normalize_search_text(word_entry.get().strip())
         if not target_phrase:
             messagebox.showwarning("Attention", "Veuillez saisir un mot !")
             return
@@ -68,7 +80,7 @@ class AIServiceMixin:
             target_words = target_phrase.split()
             n_target = len(target_words)
 
-            cleaned_words = []
+            cleaned_words = [self._normalize_search_text(w) for w in all_words]
             for w in all_words:
                 w_low = w.lower()
                 cleaned_prefix = re.sub(r"^(l|d|j|m|t|s|qu)'", "", w_low)
