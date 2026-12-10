@@ -74,19 +74,17 @@ class AIServiceMixin:
 
         try:
             with open(target_file_path, "r", encoding="utf-8") as file:
-                full_text = file.read()
+                raw_text = file.read()
 
+            
+            full_text = re.sub(r"[\x00-\x1f\x7f-\x9f]+", " ", raw_text)
             all_words = full_text.split()
+
             target_words = target_phrase.split()
             n_target = len(target_words)
 
             cleaned_words = [self._normalize_search_text(w) for w in all_words]
-            for w in all_words:
-                w_low = w.lower()
-                cleaned_prefix = re.sub(r"^(l|d|j|m|t|s|qu)'", "", w_low)
-                final_cleaned_word = re.sub(r'[^\w]', '', cleaned_prefix)
-                cleaned_words.append(final_cleaned_word)
-
+            
             i = 0
             while i <= len(cleaned_words) - n_target:
                 if cleaned_words[i : i + n_target] == target_words:
