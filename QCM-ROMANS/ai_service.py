@@ -10,7 +10,7 @@ import re
 def load_api_key_and_create_client(master):
     """الاتصال بـ Gemini API — منقول حرفياً من My_App.__init__ الأصلي."""
     home_directory = Path.home()
-    api_file_path = home_directory / ".QCM_ROMON_API_GEMINI"
+    api_file_path = home_directory / ".QCM_ROMAN_API_GEMINI"
 
     if api_file_path.exists():
         with open(api_file_path, "r") as file:
