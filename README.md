@@ -1,6 +1,6 @@
-# ROMON Apps - 1ère Année Bac Maroc
+# ROMAN Apps - 1ère Année Bac Maroc
 
-**ROMON Apps** est une application de bureau interactive développée en Python (Tkinter et CustomTkinter) conçue spécialement pour aider les élèves de la **1ère année du Baccalauréat marocain** à réviser et à s'entraîner sur les trois œuvres majeures du programme de français :
+**ROMAN Apps** est une application de bureau interactive développée en Python (Tkinter et CustomTkinter) conçue spécialement pour aider les élèves de la **1ère année du Baccalauréat marocain** à réviser et à s'entraîner sur les trois œuvres majeures du programme de français :
 - *La Boîte à Merveilles*
 - *Antigone*
 - *Le Dernier Jour d'un Condamné*
@@ -63,7 +63,7 @@ ROMAN_Apps/
    - Créez les fichiers cachés lus par chaque application dans votre répertoire personnel (`~/.`) et ajoutez-y votre clé API :
      ```bash
      # Application QCM-ROMANS
-     echo "VOTRE_CLE_API" > ~/.QCM_ROMON_API_GEMINI
+     echo "VOTRE_CLE_API" > ~/.QCM_ROMAN_API_GEMINI
      # Application LEXIQUE-ROMANS
      echo "VOTRE_CLE_API" > ~/.EXPLICE_ROMAN_API_GEMINI
      ```
